@@ -1,0 +1,7 @@
+{
+  "name": "TestKepribadian",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
