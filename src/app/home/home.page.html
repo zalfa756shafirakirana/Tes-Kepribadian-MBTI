@@ -1,20 +1,127 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Test Kepribadian MBTI</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+    <ion-toolbar color="primary">
+      <ion-title size="large">MBTI Personality Test</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Temukan Tipe Kepribadian Anda</h1>
+      <p class="hero-subtitle">Tes MBTI yang akurat dan menarik untuk memahami diri sendiri</p>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <ion-card class="feature-card">
+    <ion-card-header>
+      <ion-card-title>Tentang Tes Ini</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="feature-list">
+        <div class="feature-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>16 pertanyaan yang dirancang dengan cermat</span>
+        </div>
+        <div class="feature-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Hasil akurat berdasarkan teori Myers-Briggs</span>
+        </div>
+        <div class="feature-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Mengetahui kekuatan, kelemahan, dan karir yang cocok</span>
+        </div>
+        <div class="feature-item">
+          <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          <span>Hanya membutuhkan waktu 5 menit untuk menyelesaikan</span>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- MBTI Types Preview -->
+  <ion-card class="mbti-types-card">
+    <ion-card-header>
+      <ion-card-title>16 Tipe Kepribadian MBTI</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="mbti-grid">
+        <div class="mbti-item" *ngFor="let type of mbtiTypes">
+          <div class="mbti-code">{{ type }}</div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dimensions Explanation -->
+  <ion-card class="dimensions-card">
+    <ion-card-header>
+      <ion-card-title>Dimensi MBTI</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-accordion-group>
+        <ion-accordion value="first">
+          <ion-item slot="header" color="light">
+            <ion-label><strong>E vs I</strong> - Energi</ion-label>
+          </ion-item>
+          <div slot="content">
+            <strong>Ekstrovert (E):</strong> Mendapat energi dari interaksi sosial<br />
+            <strong>Introvert (I):</strong> Mendapat energi dari waktu sendiri
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="second">
+          <ion-item slot="header" color="light">
+            <ion-label><strong>S vs N</strong> - Persepsi</ion-label>
+          </ion-item>
+          <div slot="content">
+            <strong>Sensing (S):</strong> Fokus pada fakta dan realitas<br />
+            <strong>Intuition (N):</strong> Fokus pada pola dan kemungkinan
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="third">
+          <ion-item slot="header" color="light">
+            <ion-label><strong>T vs F</strong> - Keputusan</ion-label>
+          </ion-item>
+          <div slot="content">
+            <strong>Thinking (T):</strong> Membuat keputusan berdasarkan logika<br />
+            <strong>Feeling (F):</strong> Membuat keputusan berdasarkan nilai
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="fourth">
+          <ion-item slot="header" color="light">
+            <ion-label><strong>J vs P</strong> - Gaya Hidup</ion-label>
+          </ion-item>
+          <div slot="content">
+            <strong>Judging (J):</strong> Terorganisir dan terstruktur<br />
+            <strong>Perceiving (P):</strong> Fleksibel dan spontan
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Call to Action -->
+  <div class="cta-section">
+    <ion-button
+      expand="block"
+      color="primary"
+      size="large"
+      routerLink="/mbti/quiz"
+      class="cta-button"
+    >
+      <ion-icon name="play" slot="start"></ion-icon>
+      Mulai Tes Sekarang
+    </ion-button>
+    <p class="cta-text">Temukan tipe kepribadian Anda dan pelajari lebih lanjut tentang karakter unik Anda</p>
   </div>
 </ion-content>

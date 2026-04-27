@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>MBTI Personality Test</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="currentQuestion && (quizState$ | async) as quizState">
+    <!-- Progress Bar -->
+    <div class="progress-container ion-margin-bottom">
+      <div class="question-counter">
+        Pertanyaan {{ quizState.currentQuestion + 1 }} dari 16
+      </div>
+      <ion-progress-bar [value]="progressPercentage / 100" color="tertiary"></ion-progress-bar>
+      <div class="progress-text">{{ progressPercentage }}%</div>
+    </div>
+
+    <!-- Question Card -->
+    <ion-card class="question-card">
+      <ion-card-header>
+        <ion-card-title class="question-title">
+          {{ currentQuestion.question }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="answers-container">
+          <div class="answer-reference">
+            <p><strong>Pernyataan A:</strong> {{ currentQuestion.answerA }}</p>
+            <p><strong>Pernyataan B:</strong> {{ currentQuestion.answerB }}</p>
+          </div>
+
+          <ion-button
+            *ngFor="let option of answerOptions"
+            expand="block"
+            fill="outline"
+            color="primary"
+            (click)="selectAnswer(option.value)"
+            class="answer-button"
+            [ngClass]="'option-' + option.value"
+          >
+            <div class="answer-text">
+              <div class="answer-label">{{ option.label }}</div>
+              <div class="answer-detail">{{ option.detail }}</div>
+            </div>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quiz Info -->
+    <div class="quiz-info ion-margin-top">
+      <p class="info-text">
+        <strong>Tips:</strong> Jawab berdasarkan instink pertama Anda, bukan pilihan yang menurut Anda "benar".
+      </p>
+    </div>
+  </div>
+</ion-content>

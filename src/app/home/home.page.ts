@@ -7,6 +7,12 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
+  mbtiTypes = [
+    'INTJ', 'INTP', 'ENTJ', 'ENTP',
+    'INFJ', 'INFP', 'ENFJ', 'ENFP',
+    'ISTJ', 'ISFJ', 'ESTJ', 'ESFJ',
+    'ISTP', 'ISFP', 'ESTP', 'ESFP'
+  ];
 
   constructor() {}
 

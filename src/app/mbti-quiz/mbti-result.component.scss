@@ -1,0 +1,351 @@
+:host {
+  --primary: #0EA5E9;        /* Sky Blue */
+  --secondary: #0284C7;      /* Darker Sky Blue */
+  --tertiary: #06B6D4;       /* Cyan */
+  --success: #10B981;        /* Green */
+  --warning: #F59E0B;        /* Amber */
+  --danger: #EF4444;         /* Red */
+}
+
+ion-header ion-toolbar {
+  --background: linear-gradient(135deg, #0EA5E9, #0284C7);
+  --color: #ffffff;
+  --border-color: transparent;
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.16);
+}
+
+ion-header ion-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.result-badge {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 40px 24px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+  }
+
+  .mbti-type {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mbti-title {
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.96;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.description-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.1);
+  margin-top: 24px;
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  overflow: hidden;
+
+  ion-card-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 18px;
+
+    ion-card-title {
+      color: white;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  .description-text {
+    line-height: 1.7;
+    color: #4B5563;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.traits-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.08);
+  margin-top: 14px;
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  overflow: hidden;
+
+  ion-card-header {
+    padding: 16px 18px;
+    background-size: 200% 200%;
+
+    &[color="success"] {
+      background: linear-gradient(135deg, #10B981, #059669);
+    }
+
+    &[color="warning"] {
+      background: linear-gradient(135deg, var(--warning), #D97706);
+    }
+
+    &[color="tertiary"] {
+      background: linear-gradient(135deg, var(--tertiary), var(--primary));
+    }
+
+    &[color="danger"] {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+    }
+
+    ion-card-title {
+      color: white;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  .traits-list {
+    padding: 14px 0;
+
+    ion-item {
+      padding: 14px 0;
+      --background: transparent;
+
+      ion-icon {
+        font-size: 20px;
+        margin-right: 12px;
+        min-width: 20px;
+      }
+
+      ion-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1F2937;
+      }
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+  margin-top: 28px;
+
+  ion-button {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    --padding: 14px;
+    --height: 52px;
+    --border-radius: 12px;
+    --box-shadow: none;
+    --color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.16);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.22);
+    }
+
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-retake {
+    --background: linear-gradient(135deg, #0EA5E9, #0284C7);
+    --background-hover: linear-gradient(135deg, #0C99D8, #0273AD);
+    --background-activated: linear-gradient(135deg, #0B90CB, #016B9F);
+  }
+
+  .btn-share {
+    --background: linear-gradient(135deg, #06B6D4, #0284C7);
+    --background-hover: linear-gradient(135deg, #05A8C4, #0273AD);
+    --background-activated: linear-gradient(135deg, #049BB5, #016B9F);
+  }
+
+  .btn-home {
+    --background: #ffffff;
+    --background-hover: #F0F9FF;
+    --background-activated: #E0F2FE;
+    --color: #0369A1;
+    --border-color: rgba(14, 165, 233, 0.35);
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.1);
+
+    &:hover {
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.16);
+    }
+  }
+}
+
+.history-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(14, 165, 233, 0.14);
+  margin-top: 14px;
+  margin-bottom: 30px;
+  overflow: hidden;
+
+  ion-card-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 16px 18px;
+
+    ion-card-title {
+      color: #ffffff;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.2px;
+      margin: 0;
+    }
+  }
+
+  .history-list {
+    margin-bottom: 12px;
+
+    ion-item {
+      --background: transparent;
+      --inner-padding-end: 8px;
+
+      h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 4px;
+      }
+
+      p {
+        margin: 0;
+        font-size: 12px;
+        color: #64748b;
+      }
+    }
+  }
+
+  .clear-history-btn {
+    --border-radius: 10px;
+    --border-color: rgba(239, 68, 68, 0.35);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .history-empty {
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+    padding: 10px 4px;
+  }
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-badge {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.description-card {
+  animation: slideInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.traits-card:nth-of-type(1) {
+  animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.traits-card:nth-of-type(2) {
+  animation: slideInUp 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.traits-card:nth-of-type(3) {
+  animation: slideInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.traits-card:nth-of-type(4) {
+  animation: slideInUp 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.action-buttons {
+  animation: slideInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .result-badge {
+    padding: 32px 20px;
+
+    .mbti-type {
+      font-size: 44px;
+      letter-spacing: 2px;
+    }
+
+    .mbti-title {
+      font-size: 18px;
+    }
+  }
+
+  .description-card {
+    .description-text {
+      font-size: 13px;
+    }
+  }
+
+  .traits-card {
+    ion-card-header {
+      padding: 14px 16px;
+
+      ion-card-title {
+        font-size: 14px !important;
+      }
+    }
+
+    .traits-list {
+      padding: 12px 0;
+
+      ion-item {
+        padding: 12px 0;
+
+        ion-label {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  .action-buttons {
+    gap: 10px;
+
+    ion-button {
+      --height: 48px;
+      font-size: 14px;
+    }
+  }
+}
+

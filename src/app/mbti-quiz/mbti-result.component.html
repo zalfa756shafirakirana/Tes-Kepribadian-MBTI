@@ -1,0 +1,165 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Your MBTI Result</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="result$ | async as result">
+    <!-- MBTI Type Badge -->
+    <div class="result-badge ion-text-center ion-margin-vertical">
+      <div class="mbti-type">{{ result.type }}</div>
+      <div class="mbti-title">{{ result.title }}</div>
+    </div>
+
+    <!-- Description -->
+    <ion-card class="description-card">
+      <ion-card-header>
+        <ion-card-title>Deskripsi Kepribadian</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="description-text">{{ result.description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Strengths -->
+    <ion-card class="traits-card">
+      <ion-card-header color="success">
+        <ion-card-title>Kekuatan Anda</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none" class="traits-list">
+          <ion-item *ngFor="let strength of result.strengths" lines="inset">
+            <ion-icon name="checkmark-circle" color="success" slot="start"></ion-icon>
+            <ion-label>{{ strength }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Weaknesses -->
+    <ion-card class="traits-card">
+      <ion-card-header color="warning">
+        <ion-card-title>Area Pengembangan</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none" class="traits-list">
+          <ion-item *ngFor="let weakness of result.weaknesses" lines="inset">
+            <ion-icon name="alert-circle" color="warning" slot="start"></ion-icon>
+            <ion-label>{{ weakness }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Careers -->
+    <ion-card class="traits-card">
+      <ion-card-header color="tertiary">
+        <ion-card-title>Karir yang Cocok</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none" class="traits-list">
+          <ion-item *ngFor="let career of result.careers" lines="inset">
+            <ion-icon name="briefcase" color="tertiary" slot="start"></ion-icon>
+            <ion-label>{{ career }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Famous Personalities -->
+    <ion-card class="traits-card">
+      <ion-card-header color="danger">
+        <ion-card-title>Tokoh Terkenal dengan Tipe Ini</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none" class="traits-list">
+          <ion-item *ngFor="let person of result.famousPersonalities" lines="inset">
+            <ion-icon name="star" color="danger" slot="start"></ion-icon>
+            <ion-label>{{ person }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons ion-margin-top">
+      <ion-button
+        expand="block"
+        color="primary"
+        (click)="retakeQuiz()"
+        size="large"
+        class="btn-retake"
+      >
+        <ion-icon name="refresh" slot="start"></ion-icon>
+        Ulangi Tes
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        color="primary"
+        (click)="shareResult()"
+        size="large"
+        class="btn-share"
+      >
+        <ion-icon name="share-social" slot="start"></ion-icon>
+        Bagikan Hasil
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="primary"
+        (click)="goHome()"
+        size="large"
+        class="btn-home"
+      >
+        <ion-icon name="home" slot="start"></ion-icon>
+        Kembali Ke Beranda
+      </ion-button>
+    </div>
+
+    <ion-card class="history-card">
+      <ion-card-header>
+        <ion-card-title>Riwayat Hasil Tersimpan (Lokal)</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ng-container *ngIf="savedResults.length > 0; else emptyHistory">
+          <ion-list lines="full" class="history-list">
+            <ion-item *ngFor="let item of savedResults">
+              <ion-label>
+                <h2>{{ item.result.type }} - {{ item.result.title }}</h2>
+                <p>{{ formatSavedDate(item.createdAt) }}</p>
+              </ion-label>
+              <ion-button
+                fill="clear"
+                color="danger"
+                slot="end"
+                (click)="deleteSavedResult(item.id)"
+              >
+                <ion-icon name="trash" slot="icon-only"></ion-icon>
+              </ion-button>
+            </ion-item>
+          </ion-list>
+
+          <ion-button
+            expand="block"
+            color="danger"
+            fill="outline"
+            (click)="clearAllSavedResults()"
+            class="clear-history-btn"
+          >
+            <ion-icon name="trash-bin" slot="start"></ion-icon>
+            Hapus Semua Riwayat
+          </ion-button>
+        </ng-container>
+
+        <ng-template #emptyHistory>
+          <div class="history-empty">
+            Belum ada riwayat hasil tersimpan.
+          </div>
+        </ng-template>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
